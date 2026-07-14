@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M & Chelle | Haute Joaillerie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf9f6;
+            --text-main: #0a0a0a;
+            --text-muted: #666666;
+            --line-color: rgba(0, 0, 0, 0.08);
+            --gold-accent: #9c846b;
+            --sans: 'Inter', sans-serif;
+            --serif: 'Cormorant Garamond', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1.7;
+            letter-spacing: 0.04em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout Framework */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .container { padding: 0 2.5rem; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 1.5rem; }
+        }
+
+        /* Luxury Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(250, 249, 246, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 2.2rem;
+            letter-spacing: 0.15em;
+            font-weight: 300;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .nav-meta {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+        }
+
+        .nav-meta a, .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            transition: opacity 0.4s;
+            cursor: pointer;
+        }
+
+        .nav-meta a:hover, .nav-links a:hover {
+            opacity: 0.4;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--text-main);
+            cursor: pointer;
+            padding: 0.5rem 0;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-color);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.8rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-overlay a {
+            font-family: var(--serif);
+            font-size: 1.9rem;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 2.5rem;
+            right: 2.5rem;
+            background: none;
+            border: none;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .mobile-menu-meta {
+            position: absolute;
+            bottom: 2.5rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+        }
+
+        /* Hero / Maison Intro */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            margin-bottom: 12rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 6rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-family: var(--serif);
+            font-size: clamp(3.5rem, 5.5vw, 6rem);
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-text h1 em {
+            font-style: italic;
+            font-family: var(--serif);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 480px;
+            margin-bottom: 4rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .luxury-btn {
+            display: inline-block;
+            padding: 1.4rem 3.5rem;
+            border: 1px solid var(--text-main);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            background: transparent;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .luxury-btn:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        .hero-billboard {
+            height: 75vh;
+            background-color: #eae8e3;
+            overflow: hidden;
+        }
+
+        .hero-billboard img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(10%) contrast(105%);
+        }
+
+        @media (max-width: 1024px) {
+            .hero { min-height: auto; padding-top: 140px; margin-bottom: 8rem;}
+            .hero-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .hero-billboard { height: 60vh; }
+        }
+
+        /* 2026 Vault Release Feature */
+        .archive-heritage {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 10rem 0;
+            margin-bottom: 12rem;
+        }
+
+        .archive-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8rem;
+            align-items: center;
+        }
+
+        .archive-meta-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--gold-accent);
+            display: block;
+            margin-bottom: 2rem;
+        }
+
+        .archive-content h2 {
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 4vw, 4.5rem);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .archive-content p {
+            color: #b3b3b3;
+            font-size: 1.05rem;
+            margin-bottom: 3rem;
+            max-width: 500px;
+            font-weight: 300;
+        }
+
+        .limited-badge {
+            display: inline-block;
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
+            padding: 0.5rem 1.2rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 3rem;
+        }
+
+        .archive-img-frame {
+            height: 85vh;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .archive-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(110%);
+        }
+
+        .archive-btn {
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+        .archive-btn:hover {
+            background-color: #ffffff;
+            color: #111111;
+        }
+
+        @media (max-width: 1024px) {
+            .archive-heritage { padding: 6rem 0; margin-bottom: 8rem; }
+            .archive-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .archive-img-frame { height: 60vh; order: -1; }
+        }
+
+        /* Editorial Interlude: Craftsmanship */
+        .atelier-focus {
+            margin-bottom: 12rem;
+        }
+
+        .atelier-asymmetry {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .atelier-text {
+            padding-left: 2rem;
+        }
+
+        .atelier-text h2 {
+            font-family: var(--serif);
+            font-size: 2.8rem;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .atelier-text p {
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .atelier-visual {
+            height: 65vh;
+            background: #eae8e3;
+        }
+
+        .atelier-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 1024px) {
+            .atelier-asymmetry { grid-template-columns: 1fr; gap: 4rem; }
+            .atelier-text { padding-left: 0; }
+            .atelier-focus { margin-bottom: 8rem; }
+        }
+
+        /* The Applied Registry — Object Commissions Beyond Jewelry */
+        .applied-registry {
+            margin-bottom: 12rem;
+        }
+
+        .applied-registry .section-intro {
+            max-width: 620px;
+            margin: 0 auto 5rem;
+            text-align: center;
+        }
+
+        .applied-registry .section-intro p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.85;
+        }
+
+        .registry-strip {
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            border-top: 1px solid var(--line-color);
+            border-bottom: 1px solid var(--line-color);
+            scrollbar-width: thin;
+        }
+
+        .registry-strip::-webkit-scrollbar {
+            height: 3px;
+        }
+        .registry-strip::-webkit-scrollbar-thumb {
+            background: var(--line-color);
+        }
+
+        .specimen-card {
+            scroll-snap-align: start;
+            flex: 0 0 auto;
+            width: 300px;
+            padding: 3.5rem 2.75rem;
+            border-right: 1px solid var(--line-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .specimen-card:last-child {
+            border-right: none;
+        }
+
+        .specimen-ref {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+            margin-bottom: 2.25rem;
+        }
+
+        .specimen-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 2.5rem;
+        }
+
+        .specimen-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .specimen-card h3 {
+            font-family: var(--serif);
+            font-size: 1.45rem;
+            font-weight: 300;
+            margin-bottom: 0.6rem;
+        }
+
+        .specimen-meta {
+            display: block;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+        }
+
+        .specimen-note {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.75;
+            margin-top: auto;
+        }
+
+        @media (max-width: 1024px) {
+            .applied-registry { margin-bottom: 8rem; }
+            .specimen-card { width: 260px; padding: 2.75rem 2rem; }
+        }
+
+        /* The Chronicles / Minimal Chronological Heritage Line */
+        .chronicles {
+            margin-bottom: 12rem;
+            border-top: 1px solid var(--line-color);
+            border-bottom: 1px solid var(--line-color);
+            padding: 8rem 0;
+        }
+
+        .chronicles-header {
+            margin-bottom: 5rem;
+        }
+
+        .chronicles-header span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--text-muted);
+        }
+
+        .chronicles-header h2 {
+            font-family: var(--serif);
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-top: 0.5rem;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 4rem;
+        }
+
+        .timeline-node h3 {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--gold-accent);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-node h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .timeline-node p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        @media (max-width: 1024px) {
+            .timeline-row { grid-template-columns: 1fr; gap: 3rem; }
+            .chronicles { padding: 6rem 0; margin-bottom: 8rem; }
+        }
+
+        /* Collections Index */
+        .collection {
+            margin-bottom: 12rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-header span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--serif);
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+        }
+
+        .product-card {
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .product-image {
+            background-color: #eae8e3;
+            aspect-ratio: 3 / 4;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-title {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.01em;
+        }
+
+        .product-meta {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+            .collection { margin-bottom: 8rem; }
+        }
+        @media (max-width: 650px) {
+            .product-grid { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        /* Institutional Luxury Footer */
+        footer {
+            border-top: 1px solid var(--line-color);
+            padding: 8rem 0 4rem 0;
+            background-color: #fbfbfa;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 5rem;
+            margin-bottom: 8rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--serif);
+            font-size: 2rem;
+            letter-spacing: 0.15em;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--text-main);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            border-top: 1px solid var(--line-color);
+            padding-top: 3rem;
+        }
+
+        .site-credit {
+            text-align: center;
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+            text-transform: none;
+            color: var(--text-muted);
+            opacity: 0.45;
+            margin-top: 1.5rem;
+        }
+
+        .fiction-note {
+            font-size: 0.72rem !important;
+            font-style: italic;
+            color: var(--text-muted) !important;
+            opacity: 0.55;
+            margin-top: 1.5rem !important;
+            margin-bottom: 0 !important;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+            footer { padding: 5rem 0 3rem 0; }
+        }
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+
+        /* Custom Luxury Modal Layer */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-window {
+            background: var(--bg-color);
+            width: 90%;
+            max-width: 600px;
+            padding: 4rem;
+            border: 1px solid var(--line-color);
+            transform: translateY(30px);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            display: none;
+        }
+
+        .modal-overlay.active .modal-window.target-active {
+            display: block;
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 200;
+            cursor: pointer;
+            color: var(--text-main);
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-window h3 {
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-body {
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            padding-right: 1rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Architectural Digital Registry Intake Cards */
+        .registry-card {
+            border: 1px solid var(--line-color);
+            background: #ffffff;
+            margin: 2rem 0;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .registry-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 3px; height: 100%;
+            background-color: var(--gold-accent);
+        }
+
+        .registry-header {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--gold-accent);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .registry-field {
+            margin-bottom: 1rem;
+        }
+        .registry-field:last-child { margin-bottom: 0; }
+
+        .registry-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #999;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .registry-value {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            color: var(--text-main);
+            text-decoration: none;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+        
+        a.registry-value:hover {
+            color: var(--gold-accent);
+        }
+
+        .date-highlight {
+            color: var(--gold-accent);
+            font-weight: 400;
+            font-size: 1.1rem;
+            border-bottom: 1px dashed var(--gold-accent);
+            padding-bottom: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-window { padding: 2.5rem 1.5rem; }
+            .registry-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Luxury Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="nav-links">
+                <a href="#haute-joaillerie">Haute Joaillerie</a>
+                <a href="#object-commissions">Object Commissions</a>
+                <a href="#heritage-piece">The 2026 Return</a>
+                <a href="#chronicles">Maison History</a>
+            </div>
+
+            <button class="nav-toggle" onclick="openMobileMenu()">Menu</button>
+
+            <div class="logo">M & Chelle</div>
+            
+            <div class="nav-meta">
+                <a onclick="openModal('appointment')">Private Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <button class="mobile-menu-close" onclick="closeMobileMenu()">Close</button>
+        <a href="#haute-joaillerie" onclick="closeMobileMenu()">Haute Joaillerie</a>
+        <a href="#object-commissions" onclick="closeMobileMenu()">Object Commissions</a>
+        <a href="#heritage-piece" onclick="closeMobileMenu()">The 2026 Return</a>
+        <a href="#chronicles" onclick="closeMobileMenu()">Maison History</a>
+        <a onclick="openModal('appointment'); closeMobileMenu();">Private Appointment</a>
+        <span class="mobile-menu-meta">Paris &bull; New York &bull; Tokyo</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="maison">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>High jewelry shapes <em>born</em> from architectural lines.</h1>
+                <p>Since its inception, M & Chelle has dictated the boundary between modern geometric discipline and timeless artistic expression for the world’s most discerning collectors.</p>
+                <button class="luxury-btn" onclick="document.getElementById('haute-joaillerie').scrollIntoView({behavior: 'smooth'});">View Collections</button>
+            </div>
+            <div class="hero-billboard">
+                <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1000&q=90" alt="M & Chelle fine gold styling sculpture">
+            </div>
+        </div>
+    </section>
+
+    <!-- Historic Vault Piece Feature (The 2026 Unyielding Demand Re-Issue) -->
+    <section class="archive-heritage" id="heritage-piece">
+        <div class="container archive-grid">
+            <div class="archive-img-frame">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1000&q=90" alt="M & Chelle Earring Heritage Concept">
+            </div>
+            <div class="archive-content">
+                <span class="archive-meta-label">The 2026 Vault Release</span>
+                <span class="limited-badge">Limited Return // Bounded Horizon</span>
+                <h2>The Return of the "Twin Form" Axis</h2>
+                <p>In 2014, to honor our half-century Golden Jubilee milestone, the Maison debuted a design silhouette that altered our archival landscape forever: the platinum "Twin Form." Produced as an absolute singular tier of fifty configurations, the works instantly vanished into private archives.</p>
+                <p>Over the subsequent decade, a quiet but persistent whisper among institutional collectors has requested its resurrection. This year, the house answers. While the initial dense platinum architecture remains safely retired inside our historic vault, our ateliers have authorized a secondary, strictly bounded series of fifty sibling allocations executed in high-density White Gold.</p>
+                <p>To distinguish this modern era, the white gold variant holds an absolute privilege: an internally flawless, vibrant pink micro-diamond hidden entirely within the interior wall—visible strictly to the bearer as a quiet, sacred devotion.</p>
+                <button class="luxury-btn archive-btn" onclick="openModal('appointment')">Request Allocation Entry</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Craftsmanship Interlude Section -->
+    <section class="atelier-focus">
+        <div class="container atelier-asymmetry">
+            <div class="atelier-text">
+                <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--gold-accent); display: block; margin-bottom: 1rem;">The Ateliers</span>
+                <h2>Savoir-Faire</h2>
+                <p>Behind each graphic silhouette lies generations of refined French setting techniques. Our master artisans spend upwards of eighty hours on a singular form, achieving a symmetry so seamless it mirrors the laws of nature.</p>
+                <p>We do not produce to fulfill trends; we create legacy properties designed to outlast generations.</p>
+            </div>
+            <div class="atelier-visual">
+                <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1000&q=90" alt="Artisan handcrafting fine materials inside the M & Chelle atelier">
+            </div>
+        </div>
+    </section>
+
+    <!-- The Applied Registry: Object Commissions Beyond Jewelry -->
+    <section class="applied-registry" id="object-commissions">
+        <div class="container">
+            <div class="section-header">
+                <span>Beyond the Jewel — Object Commissions Since 1974</span>
+                <h2>The Applied Registry</h2>
+            </div>
+            <div class="section-intro">
+                <p>A decade into the Maison, a patron arrived with a request that fit no catalogue: not a ring, but a case he already owned, asking that our hand be applied to it. We accepted. Since then, the request has widened in every direction it could — a walking stick, a private aircraft cabin, occasionally a limited run made alongside a house entirely outside jewelry. The rule has stayed narrow even as the objects have not: we set, engrave, and finish whatever a hand meets or an eye sees. What makes the object work — its engine, its circuitry, its mechanism — remains exactly as its own maker built it.</p>
+            </div>
+            <div class="registry-strip">
+                <div class="specimen-card">
+                    <span class="specimen-ref">Ref. 74/01</span>
+                    <div class="specimen-icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="15" width="60" height="70" rx="4" stroke="var(--text-main)" stroke-width="1.2"/>
+                            <line x1="20" y1="50" x2="80" y2="50" stroke="var(--gold-accent)" stroke-width="1.2"/>
+                            <circle cx="50" cy="50" r="4" stroke="var(--gold-accent)" stroke-width="1.2"/>
+                            <path d="M35 66 Q50 76 65 66" stroke="var(--text-main)" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <h3>The First Case</h3>
+                    <span class="specimen-meta">18k Yellow Gold &middot; Hand-Engraved</span>
+                    <p class="specimen-note">Our first commission outside the jewel box: a monogrammed cigarette case for a patron who refused to carry anything unconsidered.</p>
+                </div>
+
+                <div class="specimen-card">
+                    <span class="specimen-ref">Ref. 91/06</span>
+                    <div class="specimen-icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="34" stroke="var(--text-main)" stroke-width="1.2"/>
+                            <circle cx="50" cy="50" r="25" stroke="var(--gold-accent)" stroke-width="1"/>
+                            <line x1="50" y1="50" x2="50" y2="30" stroke="var(--text-main)" stroke-width="1.4"/>
+                            <line x1="50" y1="50" x2="63" y2="56" stroke="var(--text-main)" stroke-width="1.4"/>
+                            <line x1="50" y1="16" x2="50" y2="10" stroke="var(--text-main)" stroke-width="1.2"/>
+                            <line x1="50" y1="90" x2="50" y2="84" stroke="var(--text-main)" stroke-width="1.2"/>
+                        </svg>
+                    </div>
+                    <h3>The Recased Movement</h3>
+                    <span class="specimen-meta">Platinum &middot; Client's Own Movement</span>
+                    <p class="specimen-note">A treasured wristwatch, its movement decades old, is freed from its original case and reset entirely in one made for it alone.</p>
+                </div>
+
+                <div class="specimen-card">
+                    <span class="specimen-ref">Ref. 08/03</span>
+                    <div class="specimen-icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="30" y="10" width="40" height="80" rx="8" stroke="var(--text-main)" stroke-width="1.2"/>
+                            <rect x="36" y="18" width="28" height="55" rx="2" stroke="var(--gold-accent)" stroke-width="1"/>
+                            <circle cx="50" cy="80" r="3" stroke="var(--text-main)" stroke-width="1"/>
+                            <circle cx="60" cy="16" r="1.6" fill="var(--gold-accent)"/>
+                        </svg>
+                    </div>
+                    <h3>The Device Frame</h3>
+                    <span class="specimen-meta">White Gold &middot; Diamond-Dust Finish</span>
+                    <p class="specimen-note">A telephone's outer casing and controls, remade by hand — never the circuitry inside, which stays exactly as its maker intended.</p>
+                </div>
+
+                <div class="specimen-card">
+                    <span class="specimen-ref">Ref. 15/09</span>
+                    <div class="specimen-icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M40 14 C 28 14, 24 24, 30 30 C 36 36, 46 32, 46 24" stroke="var(--text-main)" stroke-width="1.3" fill="none"/>
+                            <line x1="46" y1="24" x2="46" y2="82" stroke="var(--text-main)" stroke-width="1.3"/>
+                            <line x1="38" y1="80" x2="54" y2="80" stroke="var(--gold-accent)" stroke-width="1.2"/>
+                        </svg>
+                    </div>
+                    <h3>The Walking Stick</h3>
+                    <span class="specimen-meta">Sterling Silver Handle &amp; Ferrule</span>
+                    <p class="specimen-note">Not every request arrives grand. A stick carried daily for forty years returns to us simply to be made worthy of the hand that holds it.</p>
+                </div>
+
+                <div class="specimen-card">
+                    <span class="specimen-ref">Ref. 19/11</span>
+                    <div class="specimen-icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="34" stroke="var(--text-main)" stroke-width="1.2"/>
+                            <circle cx="50" cy="50" r="10" stroke="var(--gold-accent)" stroke-width="1.2"/>
+                            <line x1="50" y1="16" x2="50" y2="40" stroke="var(--text-main)" stroke-width="1.2"/>
+                            <line x1="27" y1="65" x2="42" y2="55" stroke="var(--text-main)" stroke-width="1.2"/>
+                            <line x1="73" y1="65" x2="58" y2="55" stroke="var(--text-main)" stroke-width="1.2"/>
+                        </svg>
+                    </div>
+                    <h3>The Coachwork Detail</h3>
+                    <span class="specimen-meta">Rose Gold-Plated Trim &middot; Private Commission</span>
+                    <p class="specimen-note">Interior trim and badging for a single private motorcar, fitted by our ateliers rather than the manufacturer's own.</p>
+                </div>
+
+                <div class="specimen-card">
+                    <span class="specimen-ref">Ref. 22/04</span>
+                    <div class="specimen-icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="48" cy="52" rx="36" ry="13" stroke="var(--text-main)" stroke-width="1.2"/>
+                            <circle cx="40" cy="52" r="3" stroke="var(--gold-accent)" stroke-width="1"/>
+                            <circle cx="52" cy="52" r="3" stroke="var(--gold-accent)" stroke-width="1"/>
+                            <line x1="82" y1="50" x2="94" y2="40" stroke="var(--text-main)" stroke-width="1.2"/>
+                        </svg>
+                    </div>
+                    <h3>The Cabin Commission</h3>
+                    <span class="specimen-meta">18k Rose Gold Hardware &amp; Inlay</span>
+                    <p class="specimen-note">Door handles, seatbelt fittings, the smallest touchpoints of a private aircraft cabin, set the same way as a bracelet clasp. The airframe itself is never ours to open.</p>
+                </div>
+
+                <div class="specimen-card">
+                    <span class="specimen-ref">Ref. 23/07</span>
+                    <div class="specimen-icon">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="40" cy="50" r="24" stroke="var(--text-main)" stroke-width="1.2"/>
+                            <circle cx="60" cy="50" r="24" stroke="var(--gold-accent)" stroke-width="1.2"/>
+                            <circle cx="50" cy="50" r="2.5" fill="var(--gold-accent)"/>
+                        </svg>
+                    </div>
+                    <h3>The Collaboration Capsule</h3>
+                    <span class="specimen-meta">Limited Edition &middot; Co-Signed</span>
+                    <p class="specimen-note">Occasionally a house outside jewelry entirely — a sportswear or outerwear label — asks us to sit alongside their name on a capsule run. We accept rarely, and only where a jewel earns its place on the piece.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 4rem;">
+                <button class="luxury-btn" onclick="openModal('bespoke')">Inquire About an Object Commission</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Maison Chronicles Section -->
+    <section class="chronicles" id="chronicles">
+        <div class="container">
+            <div class="chronicles-header">
+                <span>The Heritage</span>
+                <h2>Maison Chronicles</h2>
+            </div>
+            <div class="timeline-row">
+                <div class="timeline-node">
+                    <h3>1964</h3>
+                    <h4>The Foundation</h4>
+                    <p>M & Chelle forms its first private artisan workplace in Paris, laying down the fundamental geometric laws that guide our structural metalwork.</p>
+                </div>
+                <div class="timeline-node">
+                    <h3>1974</h3>
+                    <h4>The First Commission</h4>
+                    <p>A decade in, the House accepts its first request to design around a client's own vision rather than its own — the beginning of bespoke work at M & Chelle.</p>
+                </div>
+                <div class="timeline-node">
+                    <h3>1980s</h3>
+                    <h4>The Unrepeatable Form</h4>
+                    <p>Commissions evolve into single, never-repeated silhouettes — pieces built once for one collector, then formally retired from the design vocabulary.</p>
+                </div>
+                <div class="timeline-node">
+                    <h3>2014</h3>
+                    <h4>The Golden Jubilee (The Initial Master-Works)</h4>
+                    <p>Marking exactly 50 years of establishment, the House designs the legendary Twin Form axis in platinum, setting an unprecedented baseline for high-jewelry rarity.</p>
+                </div>
+                <div class="timeline-node">
+                    <h3>2026</h3>
+                    <h4>The White Gold Retrospective</h4>
+                    <p>In acknowledgement of enduring patron interest, the House opens a final, highly contained secondary tier of the Twin Form contour featuring an interior pink diamond core.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Index -->
+    <section class="collection" id="haute-joaillerie">
+        <div class="container">
+            <div class="section-header">
+                <span>The Core Collection</span>
+                <h2>Selected Masterpieces</h2>
+            </div>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt="M & Chelle No. 01 Structural Ring">
+                    </div>
+                    <h3 class="product-title">The Monolith Band</h3>
+                    <span class="product-meta">Yellow Gold / Sculptural Ring</span>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=700&q=80" alt="M & Chelle Linear Drop Pendant">
+                    </div>
+                    <h3 class="product-title">Linear Axis Drop Pendant</h3>
+                    <span class="product-meta">White Gold / Diamond Inset</span>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80" alt="M & Chelle Arc Form Cuff">
+                    </div>
+                    <h3 class="product-title">The Arc Form Cuff</h3>
+                    <span class="product-meta">Rose Gold / Matte Satin Finish</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Institutional Luxury Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>M & CHELLE</h3>
+                <p style="color: var(--text-muted); font-weight: 300; max-width: 300px; font-size: 0.9rem; line-height: 1.8;">Paris &bull; New York &bull; Tokyo</p>
+            </div>
+            <div class="footer-column">
+                <h4>The House</h4>
+                <ul>
+                    <li><a href="#maison">Maison History</a></li>
+                    <li><a onclick="openModal('ethical')">Ethical Sourcing</a></li>
+                    <li><a onclick="openModal('atelier')">Our Atelier</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a onclick="openModal('appointment')">Book Private Viewing</a></li>
+                    <li><a onclick="openModal('maintenance')">Product Maintenance</a></li>
+                    <li><a onclick="openModal('bespoke')">Bespoke Commissions</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal & Order</h4>
+                <ul>
+                    <li><a onclick="openModal('privacy')">Privacy Statement</a></li>
+                    <li><a onclick="openModal('terms')">Terms of Carriage</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; 2026 M & Chelle International. All rights reserved.</span>
+            <span>High Jewelry Design Toward Permanence.</span>
+        </div>
+        <div class="container">
+            <p class="site-credit">Pixelora Studio &copy; 2026</p>
+        </div>
+    </footer>
+
+    <!-- Custom Micro-Interaction Modals Layer -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        
+        <!-- Private Viewings Modal -->
+        <div class="modal-window" id="appointmentModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Private Viewings</h3>
+            <div class="modal-body">
+                <p>Thank you for your interest in the high jewelry collections of M & Chelle.</p>
+                <p>Due to exceptionally high global demand and the careful, hand-sculpted nature of our commissions, our Ateliers are completely committed for the immediate future.</p>
+                <p style="margin: 2rem 0; font-style: italic; line-height: 1.8;">
+                    We are currently accepting waitlist applications for private consultations beginning in <span id="dynamicDate" class="date-highlight"></span>.
+                </p>
+                <p>Please contact our regional registry office if you hold an existing allocation priority code.</p>
+                <button class="luxury-btn" style="width: 100%; margin-top: 1rem;" onclick="closeModal()">Submit Waitlist Request</button>
+            </div>
+        </div>
+
+        <!-- Our Atelier Modal -->
+        <div class="modal-window" id="atelierModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Our Atelier</h3>
+            <div class="modal-body">
+                <p>Located discreetly off the Place Vendôme, the M & Chelle workshops operate in absolute structural isolation. To secure the mathematical precision required for our geometric configurations, our workspace maintains acoustic insulation limits below 30 decibels.</p>
+                <p>Here, masters of diamond setting assemble raw precious properties into seamless silhouettes under localized magnification lenses, honoring ancestral tradition while pioneering modern structural layouts.</p>
+            </div>
+        </div>
+
+        <!-- Ethical Sourcing Modal -->
+        <div class="modal-window" id="ethicalModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Ethical Sourcing</h3>
+            <div class="modal-body">
+                <p>The integrity of our diamonds matches the rigidity of our designs. Every gem set within an M & Chelle layout is strictly vetted through the Kimberley Process certification system, guaranteeing absolute conflict-free provenance.</p>
+                <p>Furthermore, 100% of our structural foundations utilize certified recycled precious metal blocks, ensuring architectural permanence without compromise.</p>
+            </div>
+        </div>
+
+        <!-- Product Maintenance Modal -->
+        <div class="modal-window" id="maintenanceModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Product Maintenance</h3>
+            <div class="modal-body">
+                <p>To preserve the structural brilliance and diamond alignment of your sculpture, the Maison provides premium archival cleaning and checkups biannually.</p>
+                <p>To schedule a secure logistical courier transit box, click below to initiate an automated intake transmission with your unique registration hallmark details:</p>
+                
+                <!-- Beautifully Wrapped Registry Intake Card -->
+                <div class="registry-card">
+                    <div class="registry-header">
+                        <span>M&C Institutional Service Registry</span>
+                        <span>Secure Port // 443</span>
+                    </div>
+                    <div class="registry-field">
+                        <span class="registry-label">Direct Line Contact</span>
+                        <a href="#" class="registry-value">concierge@mchelle-hautejoaillerie.com</a>
+                        <!-- <a href="mailto:concierge@mchelle-hautejoaillerie.com?subject=[MAINTENANCE%20INTAKE]%20Registry%20Code%20%23XXXX" class="registry-value">concierge@mchelle-hautejoaillerie.com</a> -->
+                    </div>
+                    <div class="registry-field">
+                        <span class="registry-label">Required Protocol Header</span>
+                        <span class="registry-value" style="font-family: monospace; font-size: 0.95rem;">[MAINTENANCE INTAKE] Registry Code #XXXX</span>
+                    </div>
+                </div>
+
+                <p>Please do not ship allocations via common postage channels under any circumstances.</p>
+            </div>
+        </div>
+
+        <!-- Bespoke Commissions Modal -->
+        <div class="modal-window" id="bespokeModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Bespoke Commissions</h3>
+            <div class="modal-body">
+                <p>M & Chelle limits custom layout drafts to exactly twelve architectural slots per calendar year. Our design team builds completely original blueprints around your desired stone layout, never repeating a silhouette twice.</p>
+                <p>The same twelve slots extend beyond jewelry: a watch case, a device frame, a walking stick, a private aircraft cabin — almost any object a patron wishes considered by our ateliers, provided the request stays to what a hand meets or an eye sees, never to what makes the object function. On rare occasion, a house entirely outside jewelry commissions a capsule run under both our names.</p>
+                <p>To apply for an open conceptual blueprint slot, please transmit your brief directly to the concierge desk:</p>
+                
+                <!-- Beautifully Wrapped Registry Bespoke Card -->
+                <div class="registry-card">
+                    <div class="registry-header">
+                        <span>M&C Structural Commission Registry</span>
+                        <span>Open Allocations // 2026</span>
+                    </div>
+                    <div class="registry-field">
+                        <span class="registry-label">Direct Intake Line</span>
+                        <a href="#" class="registry-value">concierge@mchelle-hautejoaillerie.com</a>
+                        <!-- <a href="mailto:concierge@mchelle-hautejoaillerie.com?subject=[RESERVED%20BLUEPRINT]%20Application%202026" class="registry-value">concierge@mchelle-hautejoaillerie.com</a> -->
+                    </div>
+                    <div class="registry-field">
+                        <span class="registry-label">Required Protocol Header</span>
+                        <span class="registry-value" style="font-family: monospace; font-size: 0.95rem;">[RESERVED BLUEPRINT] Application 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Modal Content Box -->
+        <div class="modal-window" id="privacyModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Privacy Statement</h3>
+            <div class="modal-body">
+                <p>Your privacy is sacred to the Maison. M & Chelle International handles client data with absolute confidentiality. Any information provided for private viewings or private allocations remains strictly coded within our secure framework.</p>
+                <p>We do not track commercial activity for third-party optimization, keeping your procurement choices completely insulated.</p>
+                <p class="fiction-note">This statement is a fictional prop written for an interactive story and does not describe a real company or real policy.</p>
+            </div>
+        </div>
+
+        <!-- Terms Modal Content Box -->
+        <div class="modal-window" id="termsModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Terms of Carriage</h3>
+            <div class="modal-body">
+                <p>All items dispatched from the M & Chelle Ateliers are protected by specialized armored courier distribution networks. Due to the limited nature of our editions—specifically our 2026 return releases—all acquisitions are final upon formal allocation approval.</p>
+                <p>Hand-delivery handovers can be arranged directly via private request at our secure locations in Paris, New York, or Tokyo.</p>
+                <p class="fiction-note">These terms are a fictional prop written for an interactive story and do not describe a real company or real policy.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('modalOverlay');
+        const modals = document.querySelectorAll('.modal-window');
+
+        function calculateFutureDate() {
+            const date = new Date();
+            date.setMonth(date.getMonth() + 6);
+            const options = { month: 'long', year: 'numeric' };
+            document.getElementById('dynamicDate').innerText = date.toLocaleDateString('en-US', options);
+        }
+
+        function openModal(type) {
+            modals.forEach(modal => modal.classList.remove('target-active'));
+            overlay.classList.add('active');
+            
+            if (type === 'appointment') {
+                calculateFutureDate();
+            }
+            
+            const selectedModal = document.getElementById(`${type}Modal`);
+            if (selectedModal) {
+                selectedModal.classList.add('target-active');
+            }
+        }
+
+        function closeModal() {
+            overlay.classList.remove('active');
+        }
+
+        function openMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('active');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
